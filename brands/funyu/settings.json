@@ -1,0 +1,90 @@
+{
+  "$comment": "ふにゅのテーマ設定（配色など）。スタイルガイド（funyu_styleguide_2608.ai）の色をもとに、文字・ボタンは読みやすい濃さに調整。node scripts/apply-brand.mjs funyu でストアのテーマに反映する。",
+  "palette": {
+    "guide_pink": "#F6BEC4",
+    "line_gray": "#A9A8A8",
+    "funyu_pink": "#F6C6D7",
+    "pomyu_yellow": "#F7D58D",
+    "nemyu_blue": "#B1DFF6",
+    "uryu_purple": "#DCC5DE"
+  },
+  "settings": {
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FDF6F7",
+          "background_gradient": "",
+          "text": "#5A4F55",
+          "button": "#B9566F",
+          "button_label": "#FFFFFF",
+          "secondary_button_label": "#B9566F",
+          "shadow": "#5A4F55"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#FFFFFF",
+          "background_gradient": "",
+          "text": "#5A4F55",
+          "button": "#B9566F",
+          "button_label": "#FFFFFF",
+          "secondary_button_label": "#B9566F",
+          "shadow": "#5A4F55"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#B9566F",
+          "background_gradient": "",
+          "text": "#FFFFFF",
+          "button": "#FFFFFF",
+          "button_label": "#B9566F",
+          "secondary_button_label": "#FFFFFF",
+          "shadow": "#5A4F55"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#5A4F55",
+          "background_gradient": "",
+          "text": "#FFFFFF",
+          "button": "#FFFFFF",
+          "button_label": "#5A4F55",
+          "secondary_button_label": "#FFFFFF",
+          "shadow": "#5A4F55"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#FBE4EA",
+          "background_gradient": "",
+          "text": "#5A4F55",
+          "button": "#B9566F",
+          "button_label": "#FFFFFF",
+          "secondary_button_label": "#B9566F",
+          "shadow": "#5A4F55"
+        }
+      }
+    },
+    "brand_font_enable": true,
+    "brand_font_family": "M PLUS Rounded 1c",
+    "brand_accent_soft": "#FBE9EE",
+    "brand_live_color": "#C24D6B",
+    "brand_line_color": "#F1DDE3",
+    "brand_pastel_1": "#FCE4EC",
+    "brand_pastel_2": "#FCECD2",
+    "brand_pastel_3": "#E3F2FB",
+    "brand_pastel_4": "#F1E6F2",
+    "brand_pastel_5": "#FDF0F3",
+    "brand_pastel_6": "#F5EEF0"
+  },
+  "templates": {
+    "index": {
+      "hero-slider": {
+        "slideshow": false,
+        "ratio_desktop": "auto",
+        "ratio_mobile": "auto"
+      }
+    }
+  }
+}
