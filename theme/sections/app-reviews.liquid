@@ -19,6 +19,18 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+
+    {%- if section.settings.write_show -%}
+      {%- liquid
+        assign write_url = section.settings.write_url | default: routes.all_products_collection_url
+      -%}
+      <div class="b-app-reviews__write">
+        {%- if section.settings.write_text != blank -%}
+          <p class="b-app-reviews__write-text">{{ section.settings.write_text | escape | newline_to_br }}</p>
+        {%- endif -%}
+        <a href="{{ write_url }}" class="b-btn">{{ section.settings.write_label | default: 'レビューを書く' | escape }}</a>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -63,6 +75,35 @@
       "unit": "px",
       "default": 40,
       "info": "レビューアプリの中に元からある上の空白を詰めます。見出しと重なる場合は小さくしてください。"
+    },
+    {
+      "type": "header",
+      "content": "レビューを書く案内"
+    },
+    {
+      "type": "checkbox",
+      "id": "write_show",
+      "label": "レビューを書く案内を表示する",
+      "default": true,
+      "info": "レビューは商品ごとに書くため、商品一覧（または指定したページ）へ案内します。各商品ページの「レビューを書く」から投稿できます。"
+    },
+    {
+      "type": "textarea",
+      "id": "write_text",
+      "label": "案内の文",
+      "default": "お買い上げいただいた商品のご感想をお待ちしています。\n各商品ページの「レビューを書く」から投稿できます。"
+    },
+    {
+      "type": "text",
+      "id": "write_label",
+      "label": "ボタンの文字",
+      "default": "レビューを書く"
+    },
+    {
+      "type": "url",
+      "id": "write_url",
+      "label": "ボタンのリンク先",
+      "info": "空欄の場合は商品一覧（すべての商品）へ移動します。"
     }
   ],
   "blocks": [

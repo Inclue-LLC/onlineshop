@@ -2457,6 +2457,24 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
   }
 }
 
+/* お客様の声：レビューを書く案内 */
+.b-app-reviews__write {
+  margin-top: 2.4rem;
+  padding: 2.4rem 2rem;
+  border-radius: var(--brand-radius);
+  background: var(--brand-accent-soft);
+  text-align: center;
+}
+
+.b-app-reviews__write-text {
+  margin: 0 0 1.6rem;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  color: var(--b-text);
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
 /* 商品カード：レビューアプリの星評価 */
 .b-product-card__app-rating {
   min-height: 1.6rem;
