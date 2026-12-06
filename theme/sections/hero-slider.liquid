@@ -8,7 +8,7 @@
     assign slide_count = 1
   endif
 -%}
-<section class="b-hero b-section b-section--tight">
+<section class="b-hero b-section b-section--tight b-hero--frame-{{ section.settings.frame | default: 'shadow' }} b-hero--band-{{ section.settings.band | default: 'none' }}">
   <div class="b-container">
     <b-slider
       class="b-slider"
@@ -200,6 +200,36 @@
         }
       ],
       "info": "「画像に合わせる」以外は、枠に合わせて画像の端が切り取られます。"
+    },
+    {
+      "type": "header",
+      "content": "背景となじまないようにする"
+    },
+    {
+      "type": "select",
+      "id": "frame",
+      "label": "画像のふち",
+      "default": "shadow",
+      "options": [
+        { "value": "none", "label": "なし" },
+        { "value": "shadow", "label": "やわらかい影" },
+        { "value": "border", "label": "白いふち＋影（写真のように）" },
+        { "value": "line", "label": "細い線" }
+      ],
+      "info": "画像の背景がページの背景色と近いときに、画像の範囲がわかりやすくなります。"
+    },
+    {
+      "type": "select",
+      "id": "band",
+      "label": "画像のうしろの帯",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "なし" },
+        { "value": "soft", "label": "淡いブランドカラー" },
+        { "value": "pastel", "label": "パステルカラー 1" },
+        { "value": "white", "label": "白" }
+      ],
+      "info": "画像のうしろに、横いっぱいの色の帯を敷きます。"
     }
   ],
   "blocks": [

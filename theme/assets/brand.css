@@ -852,6 +852,55 @@ h3,
   background: var(--b-accent);
 }
 
+/* ヘッダー画像：背景となじまないようにする（セクション設定） */
+.b-hero--frame-shadow .b-slider__track {
+  box-shadow: 0 0 0 1px rgba(var(--color-foreground), 0.06), 0 1rem 3rem rgba(var(--color-foreground), 0.16);
+}
+
+.b-hero--frame-border .b-slider__track {
+  box-shadow: 0 0 0 0.6rem #ffffff, 0 1rem 2.8rem rgba(var(--color-foreground), 0.14);
+}
+
+@media screen and (min-width: 750px) {
+  .b-hero--frame-border .b-slider__track {
+    box-shadow: 0 0 0 1rem #ffffff, 0 1.2rem 3.2rem rgba(var(--color-foreground), 0.14);
+  }
+}
+
+.b-hero--frame-line .b-slider__track {
+  box-shadow: 0 0 0 1px rgba(var(--color-foreground), 0.14);
+}
+
+/* 白いふち・影がはみ出して切れないよう、上下に余白をとる */
+.b-hero--frame-shadow .b-slider,
+.b-hero--frame-border .b-slider {
+  padding-bottom: 0.4rem;
+}
+
+.b-hero--band-soft {
+  background: var(--brand-accent-soft);
+}
+
+.b-hero--band-pastel {
+  background: var(--brand-pastel-1);
+}
+
+.b-hero--band-white {
+  background: #ffffff;
+}
+
+.b-hero:not(.b-hero--band-none) {
+  padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .b-hero:not(.b-hero--band-none) {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
 /* ---------- POP UP card ---------- */
 .b-popup-card__link {
   display: block;
