@@ -15,9 +15,9 @@
           "background": "#FDF6F7",
           "background_gradient": "",
           "text": "#3B3438",
-          "button": "#C75A8C",
+          "button": "#D4729D",
           "button_label": "#FFFFFF",
-          "secondary_button_label": "#C75A8C",
+          "secondary_button_label": "#D4729D",
           "shadow": "#3B3438"
         }
       },
@@ -26,19 +26,19 @@
           "background": "#FFFFFF",
           "background_gradient": "",
           "text": "#3B3438",
-          "button": "#C75A8C",
+          "button": "#D4729D",
           "button_label": "#FFFFFF",
-          "secondary_button_label": "#C75A8C",
+          "secondary_button_label": "#D4729D",
           "shadow": "#3B3438"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#C75A8C",
+          "background": "#D4729D",
           "background_gradient": "",
           "text": "#FFFFFF",
           "button": "#FFFFFF",
-          "button_label": "#C75A8C",
+          "button_label": "#D4729D",
           "secondary_button_label": "#FFFFFF",
           "shadow": "#3B3438"
         }
@@ -59,9 +59,9 @@
           "background": "#FBE4EA",
           "background_gradient": "",
           "text": "#3B3438",
-          "button": "#C75A8C",
+          "button": "#D4729D",
           "button_label": "#FFFFFF",
-          "secondary_button_label": "#C75A8C",
+          "secondary_button_label": "#D4729D",
           "shadow": "#3B3438"
         }
       },
@@ -71,7 +71,7 @@
           "background_gradient": "",
           "text": "#FFFFFF",
           "button": "#FFFFFF",
-          "button_label": "#C75A8C",
+          "button_label": "#D4729D",
           "secondary_button_label": "#FFFFFF",
           "shadow": "#3B3438"
         }
@@ -80,7 +80,7 @@
     "brand_font_enable": true,
     "brand_font_family": "M PLUS Rounded 1c",
     "brand_accent_soft": "#FBE9EE",
-    "brand_live_color": "#C75A8C",
+    "brand_live_color": "#D4729D",
     "brand_line_color": "#F1DDE3",
     "brand_pastel_1": "#FCE4EC",
     "brand_pastel_2": "#FCECD2",
