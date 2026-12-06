@@ -854,16 +854,16 @@ h3,
 
 /* ヘッダー画像：背景となじまないようにする（セクション設定） */
 .b-hero--frame-shadow .b-slider__track {
-  box-shadow: 0 0 0 1px rgba(var(--color-foreground), 0.06), 0 1rem 3rem rgba(var(--color-foreground), 0.16);
+  box-shadow: 0 0 0 1px rgba(var(--color-foreground), 0.06), 0 0.4rem 1.6rem rgba(var(--color-foreground), 0.07);
 }
 
 .b-hero--frame-border .b-slider__track {
-  box-shadow: 0 0 0 0.6rem #ffffff, 0 1rem 2.8rem rgba(var(--color-foreground), 0.14);
+  box-shadow: 0 0 0 0.6rem #ffffff, 0 0.4rem 1.6rem rgba(var(--color-foreground), 0.07);
 }
 
 @media screen and (min-width: 750px) {
   .b-hero--frame-border .b-slider__track {
-    box-shadow: 0 0 0 1rem #ffffff, 0 1.2rem 3.2rem rgba(var(--color-foreground), 0.14);
+    box-shadow: 0 0 0 1rem #ffffff, 0 0.6rem 2rem rgba(var(--color-foreground), 0.07);
   }
 }
 
