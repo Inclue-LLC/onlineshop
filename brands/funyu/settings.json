@@ -84,6 +84,14 @@
         "slideshow": false,
         "ratio_desktop": "auto",
         "ratio_mobile": "auto"
+      },
+      "brand-about": {
+        "color_scheme": "scheme-5"
+      }
+    },
+    "page.characters": {
+      "brand-about": {
+        "color_scheme": "scheme-5"
       }
     }
   }
