@@ -1,5 +1,5 @@
 {
-  "$comment": "ふにゅのテーマ設定（配色など）。スタイルガイド（funyu_styleguide_2608.ai）の色をもとに、文字・ボタンは読みやすい濃さに調整。node scripts/apply-brand.mjs funyu でストアのテーマに反映する。",
+  "$comment": "ふにゅのテーマ設定（配色など）。スタイルガイド（funyu_styleguide_2608.ai）の色をもとに、文字・ボタンは読みやすい濃さに調整。node scripts/apply-brand.mjs funyu でストアのテーマに反映する。 配色6（scheme-6）はブランド紹介（ABOUT）用の、白い文字が読める中くらいのピンク。",
   "palette": {
     "guide_pink": "#F6BEC4",
     "line_gray": "#A9A8A8",
@@ -64,6 +64,17 @@
           "secondary_button_label": "#C75A8C",
           "shadow": "#3B3438"
         }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#D4729D",
+          "background_gradient": "",
+          "text": "#FFFFFF",
+          "button": "#FFFFFF",
+          "button_label": "#C75A8C",
+          "secondary_button_label": "#FFFFFF",
+          "shadow": "#3B3438"
+        }
       }
     },
     "brand_font_enable": true,
@@ -86,12 +97,12 @@
         "ratio_mobile": "auto"
       },
       "brand-about": {
-        "color_scheme": "scheme-5"
+        "color_scheme": "scheme-6"
       }
     },
     "page.characters": {
       "brand-about": {
-        "color_scheme": "scheme-5"
+        "color_scheme": "scheme-6"
       }
     }
   }
