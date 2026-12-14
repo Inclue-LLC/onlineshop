@@ -101,7 +101,8 @@
       },
       "character-showcase": {
         "columns": "4",
-        "limit": 4
+        "limit": 4,
+        "columns_mobile": "2"
       }
     },
     "page.characters": {

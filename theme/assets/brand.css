@@ -1416,6 +1416,20 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
   }
 }
 
+/* スマホで2列（セクション設定） */
+@media screen and (max-width: 749px) {
+  .b-characters.b-characters--sp-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+  .b-characters--sp-2 .b-chara-card__body {
+    padding: 1.4rem 1rem 1.6rem;
+  }
+  .b-characters--sp-2 .b-chara-card__name {
+    font-size: 1.6rem;
+  }
+}
+
 /* プロフィールの左右を入れ替える */
 @media screen and (min-width: 750px) {
   .b-split--reverse .b-split__media {

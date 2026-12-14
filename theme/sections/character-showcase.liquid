@@ -85,7 +85,7 @@
       {%- comment -%} すべてのキャラクターを同じ大きさで並べる {%- endcomment -%}
       {%- capture ill_max_h -%}{%- render 'character-illust-max-height', keys: character_keys, limit: section.settings.limit -%}{%- endcapture -%}
       {%- assign ill_max_h = ill_max_h | strip | plus: 0 -%}
-      <ul class="b-grid b-grid--{{ section.settings.columns | default: 3 }} b-characters">
+      <ul class="b-grid b-grid--{{ section.settings.columns | default: 3 }}{% if section.settings.columns_mobile == '2' %} b-characters--sp-2{% endif %} b-characters">
         {%- assign shown = 0 -%}
         {%- for key in character_keys limit: section.settings.limit -%}
           {%- assign key_parts = key | split: '|' -%}
@@ -187,6 +187,16 @@
         { "value": "4", "label": "4列" }
       ],
       "info": "4列にすると、タブレットでは3列で表示します。"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "スマホで横に並べる数（同じ大きさで並べるとき）",
+      "default": "3",
+      "options": [
+        { "value": "3", "label": "3列（小さめ・名前のみ）" },
+        { "value": "2", "label": "2列（大きめ）" }
+      ]
     },
     {
       "type": "text",
