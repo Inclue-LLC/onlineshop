@@ -30,7 +30,11 @@
       </nav>
     {%- endif -%}
     <p class="b-footer__copy">
-      &copy; {{ shop.name | escape }}
+      {%- if section.settings.copyright != blank -%}
+        {{ section.settings.copyright | escape }}
+      {%- else -%}
+        &copy; {{ shop.name | escape }}
+      {%- endif -%}
       {%- if settings.brand_operator != blank %} ／ {{ settings.brand_operator | escape }}{% endif -%}
     </p>
   </div>
@@ -49,8 +53,14 @@
       "info": "ショッピングガイド・特定商取引法に基づく表記・プライバシーポリシー・お問い合わせ など"
     },
     {
+      "type": "text",
+      "id": "copyright",
+      "label": "著作権表記（©）",
+      "info": "例：© chimumu 。空欄の場合は「© ストア名」を表示します。"
+    },
+    {
       "type": "paragraph",
-      "content": "運営者表記は「テーマ設定 > ブランド設定 > フッター」で変更できます。"
+      "content": "著作権表記の後ろに続く運営者表記は「テーマ設定 > ブランド設定 > フッター」で変更できます。"
     },
     {
       "type": "color_scheme",
