@@ -87,7 +87,8 @@
     "brand_pastel_3": "#E3F2FB",
     "brand_pastel_4": "#F1E6F2",
     "brand_pastel_5": "#FDF0F3",
-    "brand_pastel_6": "#F5EEF0"
+    "brand_pastel_6": "#F5EEF0",
+    "currency_code_enabled": false
   },
   "templates": {
     "index": {

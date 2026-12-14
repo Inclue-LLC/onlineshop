@@ -162,7 +162,7 @@
       },
       "nested_label": "{{ parent_title }}向けの{{ title }}",
       "view_full_details": "詳細を表示する",
-      "shipping_policy_html": "<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
+      "shipping_policy_html": "<a href=\"{{ link }}\">送料</a>はご購入手続きの画面で表示されます。",
       "choose_options": "オプションを選択",
       "choose_product_options": "{{ product_name }}のオプションを選択する",
       "value_unavailable": "{{ option_value }}は利用できません",
@@ -181,7 +181,7 @@
         "price_range": "{{ minimum }}～{{ maximum }}",
         "price_at_each_html": "{{ price }}/ユニットで"
       },
-      "taxes_included": "税込。",
+      "taxes_included": "税込価格です。",
       "duties_included": "関税込。",
       "duties_and_taxes_included": "関税と税金が含まれます。"
     },
@@ -306,8 +306,8 @@
       "new_estimated_total": "新たな推定総額",
       "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "関税と税金が含まれます。ディスカウントと<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
       "duties_and_taxes_included_shipping_at_checkout_without_policy": "関税と税金が含まれます。ディスカウントと配送料はチェックアウト時に計算されます。",
-      "taxes_included_shipping_at_checkout_with_policy_html": "税込。ディスカウントと<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
-      "taxes_included_shipping_at_checkout_without_policy": "税込。ディスカウントと配送料はチェックアウト時に計算されます。",
+      "taxes_included_shipping_at_checkout_with_policy_html": "税込価格です。割引と<a href=\"{{ link }}\">送料</a>は、ご購入手続きの画面で反映されます。",
+      "taxes_included_shipping_at_checkout_without_policy": "税込価格です。割引と送料は、ご購入手続きの画面で反映されます。",
       "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "関税込。税、ディスカウント、および<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "関税込。税、ディスカウント、および配送料はチェックアウト時に計算されます。",
       "taxes_at_checkout_shipping_at_checkout_with_policy_html": "税、ディスカウント、および<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
