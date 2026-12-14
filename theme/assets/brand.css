@@ -2510,3 +2510,14 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
 .b-product-card__arv {
   margin-top: 0.4rem;
 }
+
+/* ポリシーページ（配送・返金・特商法など）の下余白 */
+.shopify-policy__container {
+  padding-bottom: 6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .shopify-policy__container {
+    padding-bottom: 9rem;
+  }
+}
