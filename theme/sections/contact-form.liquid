@@ -29,12 +29,24 @@
         assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
       endif
     -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="b-contact__intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+    {%- liquid
+      assign customer_topics = section.settings.customer_topics | newline_to_br | split: '<br />'
+      assign business_topics = section.settings.business_topics | newline_to_br | split: '<br />'
+    -%}
     {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
       {%- if form.posted_successfully? -%}
-        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
-          {{- 'icon-success.svg' | inline_asset_content -}}
-          {{ 'templates.contact.form.post_success' | t }}
-        </h2>
+        <div class="b-contact__done" tabindex="-1" autofocus>
+          <p class="b-contact__done-title">
+            {{- 'icon-success.svg' | inline_asset_content -}}
+            {{ 'templates.contact.form.post_success' | t }}
+          </p>
+          {%- if section.settings.success_text != blank -%}
+            <div class="b-contact__done-text rte">{{ section.settings.success_text }}</div>
+          {%- endif -%}
+        </div>
       {%- elsif form.errors -%}
         <div class="form__message">
           <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
@@ -51,87 +63,169 @@
           </li>
         </ul>
       {%- endif -%}
-      <div class="contact__fields">
-        <div class="field">
-          <input
-            class="field__input"
-            autocomplete="name"
-            type="text"
-            id="ContactForm-name"
-            name="contact[{{ 'templates.contact.form.name' | t }}]"
-            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
-            placeholder="{{ 'templates.contact.form.name' | t }}"
-          >
-          <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
+
+      <div class="b-contact" data-contact-form>
+        {%- if section.settings.show_type -%}
+          <fieldset class="b-contact__group">
+            <legend class="b-contact__label">
+              お問い合わせの種類<span class="b-contact__req">必須</span>
+            </legend>
+            <div class="b-contact__types">
+              <label class="b-contact__type">
+                <input type="radio" name="contact[お問い合わせの種類]" value="お客さま（個人）" checked data-contact-type="customer">
+                <span class="b-contact__type-box">
+                  <span class="b-contact__type-title">お客さま</span>
+                  <span class="b-contact__type-text">{{ section.settings.customer_desc }}</span>
+                </span>
+              </label>
+              <label class="b-contact__type">
+                <input type="radio" name="contact[お問い合わせの種類]" value="企業・団体" data-contact-type="business">
+                <span class="b-contact__type-box">
+                  <span class="b-contact__type-title">企業・団体の方</span>
+                  <span class="b-contact__type-text">{{ section.settings.business_desc }}</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        <div class="b-contact__group" data-contact-for="customer">
+          <label class="b-contact__label" for="ContactForm-topic-customer">
+            お問い合わせ内容<span class="b-contact__req">必須</span>
+          </label>
+          <div class="select">
+            <select class="select__select" id="ContactForm-topic-customer" name="contact[お問い合わせ内容]" required>
+              <option value="" disabled selected>選択してください</option>
+              {%- for t in customer_topics -%}
+                {%- assign t = t | strip -%}
+                {%- if t != blank -%}<option value="{{ t | escape }}">{{ t }}</option>{%- endif -%}
+              {%- endfor -%}
+            </select>
+            <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+          </div>
         </div>
-        <div class="field field--with-error">
-          <input
-            autocomplete="email"
-            type="email"
-            id="ContactForm-email"
-            class="field__input"
-            name="contact[email]"
-            spellcheck="false"
-            autocapitalize="off"
-            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
-            aria-required="true"
-            {% if form.errors contains 'email' %}
-              aria-invalid="true"
-              aria-describedby="ContactForm-email-error"
-            {% endif %}
-            placeholder="{{ 'templates.contact.form.email' | t }}"
-          >
-          <label class="field__label" for="ContactForm-email">
-            {{- 'templates.contact.form.email' | t }}
-            <span aria-hidden="true">*</span></label
-          >
+
+        {%- if section.settings.show_type -%}
+          <div class="b-contact__group" data-contact-for="business" hidden>
+            <label class="b-contact__label" for="ContactForm-topic-business">
+              お問い合わせ内容<span class="b-contact__req">必須</span>
+            </label>
+            <div class="select">
+              <select class="select__select" id="ContactForm-topic-business" name="contact[お問い合わせ内容]" required disabled>
+                <option value="" disabled selected>選択してください</option>
+                {%- for t in business_topics -%}
+                  {%- assign t = t | strip -%}
+                  {%- if t != blank -%}<option value="{{ t | escape }}">{{ t }}</option>{%- endif -%}
+                {%- endfor -%}
+              </select>
+              <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+            </div>
+          </div>
+
+          <div class="b-contact__group" data-contact-for="business" hidden>
+            <label class="b-contact__label" for="ContactForm-company">
+              会社名・団体名<span class="b-contact__req">必須</span>
+            </label>
+            <input class="b-contact__input" type="text" id="ContactForm-company" name="contact[会社名・団体名]" autocomplete="organization" required disabled>
+          </div>
+          <div class="b-contact__group" data-contact-for="business" hidden>
+            <label class="b-contact__label" for="ContactForm-dept">
+              部署・役職<span class="b-contact__opt">任意</span>
+            </label>
+            <input class="b-contact__input" type="text" id="ContactForm-dept" name="contact[部署・役職]" autocomplete="organization-title" disabled>
+          </div>
+          <div class="b-contact__group" data-contact-for="business" hidden>
+            <label class="b-contact__label" for="ContactForm-url">
+              WebサイトやSNSのURL<span class="b-contact__opt">任意</span>
+            </label>
+            <input class="b-contact__input" type="url" id="ContactForm-url" name="contact[WebサイトやSNS]" placeholder="https://" disabled>
+          </div>
+        {%- endif -%}
+
+        <div class="b-contact__group">
+          <label class="b-contact__label" for="ContactForm-name">
+            お名前<span class="b-contact__req">必須</span>
+          </label>
+          <input class="b-contact__input" type="text" id="ContactForm-name" name="contact[name]" autocomplete="name" required value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+        </div>
+
+        <div class="b-contact__group">
+          <label class="b-contact__label" for="ContactForm-email">
+            メールアドレス<span class="b-contact__req">必須</span>
+          </label>
+          <input class="b-contact__input" type="email" id="ContactForm-email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-required="true"
+            {% if form.errors contains 'email' %}aria-invalid="true" aria-describedby="ContactForm-email-error"{% endif %}
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+          {%- if section.settings.email_note != blank -%}
+            <p class="b-contact__note">{{ section.settings.email_note }}</p>
+          {%- endif -%}
           {%- if form.errors contains 'email' -%}
             <small class="contact__field-error" id="ContactForm-email-error">
               <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
               <span class="form__message">
-                <span class="svg-wrapper">
-                  {{- 'icon-error.svg' | inline_asset_content -}}
-                </span>
+                <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
                 {{- form.errors.translated_fields.email | capitalize }}
                 {{ form.errors.messages.email -}}
               </span>
             </small>
           {%- endif -%}
         </div>
-      </div>
-      <div class="field">
-        <input
-          type="tel"
-          id="ContactForm-phone"
-          class="field__input"
-          autocomplete="tel"
-          name="contact[{{ 'templates.contact.form.phone' | t }}]"
-          pattern="[0-9\-]*"
-          value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-          placeholder="{{ 'templates.contact.form.phone' | t }}"
-        >
-        <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
-      </div>
-      <div class="field">
-        <textarea
-          rows="10"
-          id="ContactForm-body"
-          class="text-area field__input"
-          name="contact[{{ 'templates.contact.form.comment' | t }}]"
-          placeholder="{{ 'templates.contact.form.comment' | t }}"
-        >
-          {{- form.body -}}
-        </textarea>
-        <label class="form__label field__label" for="ContactForm-body">
-          {{- 'templates.contact.form.comment' | t -}}
-        </label>
-      </div>
-      <div class="contact__button">
-        <button type="submit" class="button">
-          {{ 'templates.contact.form.send' | t }}
-        </button>
+
+        {%- if section.settings.show_phone -%}
+          <div class="b-contact__group">
+            <label class="b-contact__label" for="ContactForm-phone">
+              電話番号<span class="b-contact__opt">任意</span>
+            </label>
+            <input class="b-contact__input" type="tel" id="ContactForm-phone" name="contact[電話番号]" autocomplete="tel" pattern="[0-9\-]*">
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_order -%}
+          <div class="b-contact__group" data-contact-for="customer">
+            <label class="b-contact__label" for="ContactForm-order">
+              ご注文番号<span class="b-contact__opt">任意</span>
+            </label>
+            <input class="b-contact__input" type="text" id="ContactForm-order" name="contact[ご注文番号]" placeholder="例：#1001">
+            <p class="b-contact__note">ご注文についてのお問い合わせは、注文確認メールに記載の番号をご記入ください。</p>
+          </div>
+        {%- endif -%}
+
+        <div class="b-contact__group">
+          <label class="b-contact__label" for="ContactForm-body">
+            お問い合わせ本文<span class="b-contact__req">必須</span>
+          </label>
+          <textarea class="b-contact__input b-contact__textarea" rows="8" id="ContactForm-body" name="contact[body]" required placeholder="{{ section.settings.body_placeholder | escape }}">{{- form.body -}}</textarea>
+        </div>
+
+        {%- if section.settings.privacy_text != blank -%}
+          <div class="b-contact__privacy rte">{{ section.settings.privacy_text }}</div>
+        {%- endif -%}
+
+        <div class="b-contact__submit">
+          <button type="submit" class="button">{{ 'templates.contact.form.send' | t }}</button>
+        </div>
       </div>
     {%- endform -%}
+
+    {%- if section.settings.show_type -%}
+      <script>
+        (function () {
+          var root = document.querySelector('#shopify-section-{{ section.id }} [data-contact-form]');
+          if (!root) return;
+          function apply() {
+            var checked = root.querySelector('[data-contact-type]:checked');
+            var type = checked ? checked.getAttribute('data-contact-type') : 'customer';
+            root.querySelectorAll('[data-contact-for]').forEach(function (el) {
+              var on = el.getAttribute('data-contact-for') === type;
+              el.hidden = !on;
+              el.querySelectorAll('input, select, textarea').forEach(function (f) { f.disabled = !on; });
+            });
+          }
+          root.querySelectorAll('[data-contact-type]').forEach(function (r) { r.addEventListener('change', apply); });
+          apply();
+        })();
+      </script>
+    {%- endif -%}
   </div>
 </div>
 
@@ -177,6 +271,78 @@
       ],
       "default": "h1",
       "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "フォームの上の案内文",
+      "default": "<p>お問い合わせへの返信は、通常3営業日以内にメールでお送りします。土日祝日・年末年始はお休みをいただいております。</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_type",
+      "label": "お客さま／企業の切り替えを表示",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "customer_desc",
+      "label": "お客さまの説明",
+      "default": "ご注文・商品・配送など"
+    },
+    {
+      "type": "text",
+      "id": "business_desc",
+      "label": "企業・団体の説明",
+      "default": "お取引・コラボ・取材など"
+    },
+    {
+      "type": "textarea",
+      "id": "customer_topics",
+      "label": "お客さま向けの内容（1行に1つ）",
+      "default": "ご注文・お支払いについて\n配送・お届けについて\n商品について\n不良品・お届け間違いについて\nその他"
+    },
+    {
+      "type": "textarea",
+      "id": "business_topics",
+      "label": "企業・団体向けの内容（1行に1つ）",
+      "default": "お取引・卸販売について\nコラボ・ライセンスについて\n取材・メディア掲載について\nイベント・催事について\nその他"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order",
+      "label": "ご注文番号の欄を表示（お客さまのみ）",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "電話番号の欄を表示",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "email_note",
+      "label": "メールアドレスの補足",
+      "default": "返信が届くよう、迷惑メール設定をご確認ください。"
+    },
+    {
+      "type": "text",
+      "id": "body_placeholder",
+      "label": "本文の入力例",
+      "default": "お問い合わせ内容をご記入ください"
+    },
+    {
+      "type": "richtext",
+      "id": "privacy_text",
+      "label": "送信ボタンの上の注意書き",
+      "default": "<p>ご入力いただいた個人情報は、お問い合わせへの回答のためにのみ使用します。</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "success_text",
+      "label": "送信完了後の補足",
+      "default": "<p>内容を確認のうえ、メールでご連絡します。しばらくお待ちください。</p>"
     },
     {
       "type": "color_scheme",
