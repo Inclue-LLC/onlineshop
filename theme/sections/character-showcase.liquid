@@ -85,7 +85,7 @@
       {%- comment -%} すべてのキャラクターを同じ大きさで並べる {%- endcomment -%}
       {%- capture ill_max_h -%}{%- render 'character-illust-max-height', keys: character_keys, limit: section.settings.limit -%}{%- endcapture -%}
       {%- assign ill_max_h = ill_max_h | strip | plus: 0 -%}
-      <ul class="b-grid b-grid--3 b-characters">
+      <ul class="b-grid b-grid--{{ section.settings.columns | default: 3 }} b-characters">
         {%- assign shown = 0 -%}
         {%- for key in character_keys limit: section.settings.limit -%}
           {%- assign key_parts = key | split: '|' -%}
@@ -176,6 +176,17 @@
       "max": 12,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "PCで横に並べる数（同じ大きさで並べるとき）",
+      "default": "3",
+      "options": [
+        { "value": "3", "label": "3列" },
+        { "value": "4", "label": "4列" }
+      ],
+      "info": "4列にすると、タブレットでは3列で表示します。"
     },
     {
       "type": "text",

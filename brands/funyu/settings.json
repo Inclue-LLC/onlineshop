@@ -98,6 +98,10 @@
       },
       "brand-about": {
         "color_scheme": "scheme-6"
+      },
+      "character-showcase": {
+        "columns": "4",
+        "limit": 4
       }
     },
     "page.characters": {
