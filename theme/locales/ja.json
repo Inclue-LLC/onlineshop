@@ -302,16 +302,16 @@
         "title": "アカウントをお持ちですか?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>することで、チェックアウトがスピーディーに行えます。"
       },
-      "estimated_total": "見積もり合計",
-      "new_estimated_total": "新たな推定総額",
-      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "関税と税金が含まれます。ディスカウントと<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
-      "duties_and_taxes_included_shipping_at_checkout_without_policy": "関税と税金が含まれます。ディスカウントと配送料はチェックアウト時に計算されます。",
-      "taxes_included_shipping_at_checkout_with_policy_html": "税込価格です。割引と<a href=\"{{ link }}\">送料</a>は、ご購入手続きの画面で反映されます。",
-      "taxes_included_shipping_at_checkout_without_policy": "税込価格です。割引と送料は、ご購入手続きの画面で反映されます。",
+      "estimated_total": "合計",
+      "new_estimated_total": "新しい合計",
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "税込価格です。<a href=\"{{ link }}\">送料</a>はご購入手続きの画面で表示されます。",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "税込価格です。送料はご購入手続きの画面で表示されます。",
+      "taxes_included_shipping_at_checkout_with_policy_html": "税込価格です。<a href=\"{{ link }}\">送料</a>はご購入手続きの画面で表示されます。",
+      "taxes_included_shipping_at_checkout_without_policy": "税込価格です。送料はご購入手続きの画面で表示されます。",
       "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "関税込。税、ディスカウント、および<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "関税込。税、ディスカウント、および配送料はチェックアウト時に計算されます。",
-      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "税、ディスカウント、および<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
-      "taxes_at_checkout_shipping_at_checkout_without_policy": "税、ディスカウント、および配送料はチェックアウト時に計算されます。"
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "税金と<a href=\"{{ link }}\">送料</a>はご購入手続きの画面で表示されます。",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "税金と送料はご購入手続きの画面で表示されます。"
     },
     "footer": {
       "payment": "決済方法"
