@@ -285,7 +285,7 @@
       "remove_title": "{{ title }}を削除する",
       "note": "注文に関する特別な指示・備考",
       "checkout": "購入手続きに進む",
-      "empty": "カートの中身が空です",
+      "empty": "カートに商品が入っていません",
       "product_disclosure": "商品の開示情報",
       "product_disclosures": "商品の開示情報",
       "cart_error": "カートをアップデートするときにエラーが発生しました。もう一度お試しください。",
@@ -299,8 +299,8 @@
       },
       "update": "アップデート",
       "login": {
-        "title": "アカウントをお持ちですか?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>することで、チェックアウトがスピーディーに行えます。"
+        "title": "アカウントをお持ちの方",
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>すると、お届け先の入力を省けます。"
       },
       "estimated_total": "合計",
       "new_estimated_total": "新しい合計",
