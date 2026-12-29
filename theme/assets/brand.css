@@ -2744,3 +2744,48 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
 .product-form__submit[disabled]::after {
   box-shadow: none;
 }
+
+/* 商品カード：カード形式（白い枠の中に画像と文字） */
+.b-product-card {
+  height: 100%;
+}
+.b-product-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--brand-radius);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.b-product-card__link:hover {
+  box-shadow: 0 0.6rem 1.8rem rgba(var(--color-foreground), 0.08);
+}
+.b-product-card__link .b-product-card__media {
+  border-radius: 0;
+}
+.b-product-card__body {
+  flex: 1;
+  padding: 1rem 1.2rem 1.4rem;
+}
+.b-product-card__body > :first-child {
+  margin-top: 0;
+}
+@media screen and (min-width: 750px) {
+  .b-product-card__body {
+    padding: 1.4rem 1.6rem 1.8rem;
+  }
+}
+
+/* 商品カードの上下の間隔（トップ・コレクション・検索・おすすめ商品） */
+.b-grid:has(> .b-product-card),
+.product-grid:has(.b-product-card) {
+  row-gap: 2.4rem;
+}
+@media screen and (min-width: 750px) {
+  .b-grid:has(> .b-product-card),
+  .product-grid:has(.b-product-card) {
+    row-gap: 4rem;
+  }
+}

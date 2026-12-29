@@ -32,6 +32,7 @@
         <span class="b-badge b-badge--dark b-product-card__badge">SOLD OUT</span>
       {%- endif -%}
     </div>
+    <div class="b-product-card__body">
     {%- if show_type != false and product.type != blank -%}
       <p class="b-product-card__type">{{ product.type | escape }}</p>
     {%- endif -%}
@@ -78,5 +79,6 @@
         {%- if tax_label != blank %}<small>{{ tax_label }}</small>{% endif -%}
       </p>
     {%- endif -%}
+    </div>
   </a>
 </div>
