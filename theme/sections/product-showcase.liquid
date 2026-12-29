@@ -44,8 +44,8 @@
       {%- endif -%}
     </div>
     {%- if section.settings.more_style == 'button' and more_label != blank and more_url != blank -%}
-      <div class="b-showcase-more">
-        <a href="{{ more_url }}" class="b-btn">{{ more_label | escape }}</a>
+      <div class="b-center">
+        <a href="{{ more_url }}" class="b-btn b-btn--outline">{{ more_label | escape }}</a>
       </div>
     {%- endif -%}
   </div>

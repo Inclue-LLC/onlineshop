@@ -29,8 +29,8 @@
       {%- endfor -%}
     </div>
     {%- if is_button and section.settings.more_label != blank and more_url != blank -%}
-      <div class="b-showcase-more">
-        <a href="{{ more_url }}" class="b-btn">{{ section.settings.more_label | escape }}</a>
+      <div class="b-center">
+        <a href="{{ more_url }}" class="b-btn b-btn--outline">{{ section.settings.more_label | escape }}</a>
       </div>
     {%- elsif section.settings.more_label != blank and more_url != blank -%}
       <div class="b-more-bottom">
