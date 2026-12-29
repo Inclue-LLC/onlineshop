@@ -2694,3 +2694,17 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
   margin-top: 1rem;
   font-size: 1.4rem;
 }
+
+/* 商品ページの売り切れバッジ：TOP の商品カード（.b-badge--dark）と同じ見た目にそろえる */
+.price .badge.price__badge-sold-out {
+  padding: 0.3rem 1.1rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--b-text);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
