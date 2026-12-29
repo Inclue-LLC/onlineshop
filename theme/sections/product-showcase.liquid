@@ -13,13 +13,17 @@
     assign product_limit = 50
     assign more_label = ''
   endif
+  assign head_label = more_label
+  if section.settings.more_style == 'button'
+    assign head_label = ''
+  endif
 -%}
 <section class="b-section b-product-showcase">
   <div class="b-container">
     {%- render 'b-section-head',
       heading: section.settings.heading,
       subheading: section.settings.subheading,
-      link_label: more_label,
+      link_label: head_label,
       link_url: more_url
     -%}
     <div class="b-grid b-grid--4 b-grid--sp-2">
@@ -39,6 +43,11 @@
         {%- endfor -%}
       {%- endif -%}
     </div>
+    {%- if section.settings.more_style == 'button' and more_label != blank and more_url != blank -%}
+      <div class="b-showcase-more">
+        <a href="{{ more_url }}" class="b-btn">{{ more_label | escape }}</a>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -101,15 +110,25 @@
       "info": "レビューアプリ（Ali Reviews など）の星評価を商品名の下に表示します。レビューが無い商品には表示されません。"
     },
     {
+      "type": "select",
+      "id": "more_style",
+      "label": "「すべての商品を見る」の表示",
+      "options": [
+        { "value": "button", "label": "商品の下にボタン" },
+        { "value": "link", "label": "見出しの右にテキスト" }
+      ],
+      "default": "button"
+    },
+    {
       "type": "text",
       "id": "more_label",
-      "label": "右上リンクの文字",
+      "label": "リンクの文字",
       "default": "すべての商品を見る"
     },
     {
       "type": "url",
       "id": "more_url",
-      "label": "右上リンクのリンク先",
+      "label": "リンク先",
       "info": "未設定の場合はコレクションのページ"
     }
   ],

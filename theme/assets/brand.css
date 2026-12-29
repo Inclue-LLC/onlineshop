@@ -2694,3 +2694,21 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
   margin-top: 1rem;
   font-size: 1.4rem;
 }
+
+/* オンラインショップ：「すべての商品を見る」ボタン */
+.b-showcase-more {
+  margin-top: 3.2rem;
+  text-align: center;
+}
+.b-showcase-more .b-btn {
+  min-width: 26rem;
+}
+@media screen and (max-width: 749px) {
+  .b-showcase-more {
+    margin-top: 2.4rem;
+  }
+  .b-showcase-more .b-btn {
+    width: 100%;
+    max-width: 32rem;
+  }
+}
