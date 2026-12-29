@@ -38,6 +38,9 @@
         {% assign skip_card_product_styles = false %}
         {% for recommendation in recommendations.products %}
           <li class="grid__item">
+            {%- if section.settings.brand_card -%}
+              {%- render 'b-product-card', product: recommendation, index: forloop.index0, new_tag: section.settings.new_tag, tax_label: section.settings.tax_label, show_rating: section.settings.show_rating -%}
+            {%- else -%}
             {% render 'card-product',
               card_product: recommendation,
               media_aspect_ratio: section.settings.image_ratio,
@@ -48,6 +51,7 @@
               skip_styles: skip_card_product_styles,
               product_view_context: 'recommendation'
             %}
+            {%- endif -%}
           </li>
           {%- assign skip_card_product_styles = true -%}
         {% endfor %}
@@ -250,6 +254,29 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    },
+    {
+      "type": "header",
+      "content": "商品カード"
+    },
+    {
+      "type": "checkbox",
+      "id": "brand_card",
+      "label": "トップと同じ商品カードを使う",
+      "default": true,
+      "info": "オフにすると Shopify 標準（Dawn）のカードに戻ります"
+    },
+    {
+      "type": "text",
+      "id": "new_tag",
+      "label": "NEW バッジを付けるタグ",
+      "default": "NEW"
+    },
+    {
+      "type": "text",
+      "id": "tax_label",
+      "label": "価格の後ろの表記",
+      "default": "（税込）"
     }
   ]
 }
