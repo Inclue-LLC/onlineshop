@@ -2695,10 +2695,25 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
   font-size: 1.4rem;
 }
 
-/* 商品ページの売り切れバッジ：TOP の商品カード（.b-badge--dark）と同じ見た目にそろえる */
+/* 商品ページの売り切れ表示：TOP の商品カードと色・位置・ボタンをそろえる
+   - 価格の横のバッジは出さず、メイン画像の左上に「SOLD OUT」を出す
+   - 購入ボタンもバッジと同じ濃い色にする
+   売り切れのとき購入ボタンに disabled が付くので、それを目印にしています */
 .price .badge.price__badge-sold-out {
+  display: none;
+}
+.product:has(.product-form__submit[disabled]) .product__media-wrapper {
+  position: relative;
+}
+.product:has(.product-form__submit[disabled]) .product__media-wrapper::before {
+  content: 'SOLD OUT';
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
   padding: 0.3rem 1.1rem;
-  border: 0;
   border-radius: 99px;
   background: var(--b-text);
   color: #fff;
@@ -2707,4 +2722,25 @@ a.b-news-row:hover .b-news-row__thumb--crop img {
   line-height: 1.6;
   letter-spacing: 0.04em;
   white-space: nowrap;
+  pointer-events: none;
+}
+@media screen and (min-width: 750px) {
+  .product:has(.product-form__submit[disabled]) .product__media-wrapper::before {
+    top: 1.6rem;
+    left: 1.6rem;
+    font-size: 1.2rem;
+  }
+}
+.product-form__submit[disabled],
+.product-form__submit[disabled]:hover {
+  background: var(--b-text);
+  border-color: var(--b-text);
+  color: #fff;
+  opacity: 1;
+  cursor: not-allowed;
+  letter-spacing: 0.06em;
+}
+.product-form__submit[disabled]::before,
+.product-form__submit[disabled]::after {
+  box-shadow: none;
 }
